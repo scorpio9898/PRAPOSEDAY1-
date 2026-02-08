@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise | Propose Day</title>
+    <style>
+        :root {
+            --soft-red: #ff4d6d;
+            --cream: #fff5f6;
+            --gold: #d4af37;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--cream);
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Entry Screen */
+        #entry-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1s ease;
+        }
+
+        .start-btn {
+            background: var(--soft-red);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        h1 { font-size: 3.5rem; color: var(--soft-red); margin: 0; }
+        .sub-text { font-style: italic; color: #888; margin-top: 10px; }
+
+        /* Photo Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 50px 20px;
+        }
+
+        .photo-card {
+            width: 280px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transform: rotate(-2deg);
+        }
+
+        .photo-card img { width: 100%; border-radius: 5px; }
+
+        /* The Big Question */
+        .proposal-box {
+            background: white;
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            border: 3px dashed var(--soft-red);
+        }
+
+        .btn-group { margin-top: 30px; position: relative; height: 100px; }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background: #4CAF50; color: white; margin-right: 20px; }
+        #noBtn { background: #f44336; color: white; position: absolute; }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            color: var(--soft-red);
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 5s linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="entry-overlay">
+        <p>You have a special message...</p>
+        <button class="start-btn" onclick="startStory()">Open Letter 💌</button>
+    </div>
+
+    <audio id="myMusic" loop>
+        <source src="Navjot Ahuja - Khat (Official Audio) (online-video-cutter.com).mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="hero">
+        <div style="font-size: 4rem;">💍</div>
+        <h1>Happy Propose Day!</h1>
+        <p class="sub-text">Scroll down, I have something to ask you fast...</p>
+    </section>
+
+ 
+
+    <div class="proposal-box">
+        <h2>To the most amazing person to me ...</h2>
+        <p>I want every single one of my tomorrows to be with you.</p>
+        <h1> >:)meghlina will you be mine this year too 🥹🥹?</h1>
+        <h3>these no "no " button 😈</h3>
+        <div class="btn-group">
+            <button class="btn" id="yesBtn" onclick="celebrate()">YES! ❤️</button>
+            <button class="btn" id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function startStory() {
+            // Play Music
+            document.getElementById('myMusic').play();
+            // Hide Overlay
+            document.getElementById('entry-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('entry-overlay').style.display = 'none';
+            }, 1000);
+            // Start heart rain
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // The "No" button runs away!
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            alert("Yay! You just made me the happiest person in the world! 💍❤️");
+            // Add extra celebration hearts
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
